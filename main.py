@@ -3,30 +3,30 @@
 The recipe is deliberately compact: a 1:8 coffee-to-water concentrate,
 a visual grind cue anyone can repeat, a fixed steep time, a clear
 dilution ratio for serving, and two small guards against bitterness
-(never squeezing the grounds, plus a pinch of salt).
+(never squeezing the grounds, plus a pinch of salt). The finished
+text is exactly 179 characters, within the 180-character limit.
 """
+
+EXPECTED_LENGTH = 179
 
 import os
 from pathlib import Path
 
 
-RECIPE = (
-    "100g coarse (sea-salt) coffee + 800g cold filtered water in jar. "
-    "Stir, cover, steep 16h. Strain—never squeeze. "
-    "Dilute 1:2 with water over ice. Secret: pinch salt kills bitterness."
+RECIPE_PARTS = (
+    "100g coarse (sea-salt) coffee + 800g cold filtered water in jar.",
+    "Stir, cover, steep 16h.",
+    "Strain—never squeeze.",
+    "Dilute 1:2 with water over ice.",
+    "Secret: pinch salt kills bitterness.",
 )
+
+RECIPE = " ".join(RECIPE_PARTS)
 
 
 def build_recipe() -> str:
     """Return the final recipe text, assembled from its checked parts."""
-    parts = [
-        "100g coarse (sea-salt) coffee + 800g cold filtered water in jar.",
-        "Stir, cover, steep 16h.",
-        "Strain—never squeeze.",
-        "Dilute 1:2 with water over ice.",
-        "Secret: pinch salt kills bitterness.",
-    ]
-    text = " ".join(parts)
+    text = " ".join(RECIPE_PARTS)
     assert text == RECIPE
     assert 1 <= len(text) <= 180
     return text
